@@ -1,4 +1,4 @@
-﻿# Prompts utilizados - IAG
+# Prompts utilizados - IAG
 
 ## Prompt 1: Revisión de código
 
@@ -134,3 +134,15 @@ Revisa la redacción de los documentos de la Entrega 2 para mejorar claridad, or
 - Diagramas generados desde el código compilado (`Diagramas/Proyecto3/generar_diagramas.py`), diagrama de alto nivel de la interfaz, documento de diseño, matriz de trazabilidad y guía de decisiones técnicas.
 
 **Verificación:** 285 pruebas JUnit en verde. Un programa de prueba recorrió flujos completos de los tres roles haciendo clic en la interfaz (compra, reserva, resultado de práctica y de partido, asistencia, aprobación de sugerencias y de solicitudes, reportes) y se comprobó que los cambios quedan guardados al recargar los datos. El equipo revisa el código y la guía de decisiones antes de hacer el push.
+
+
+## Sesión 9 (2026-12-04): apoyo con la librería de gráficas y cambios estéticos
+
+**Prompts del equipo (resumidos):**
+
+1. "Necesito ayuda para usar una librería externa en las gráficas del administrador: cuál conviene, cómo agregarla al proyecto en Eclipse y cómo usarla sin cambiar las clases que ya existen."
+2. "Necesito ayuda con cambios estéticos de la interfaz Swing: mejora la presentación del login y el encabezado"
+
+**Qué produjo la IA:** orientación sobre el uso de JFreeChart y su integración con las clases de gráficas existentes (`GraficaPastel`, `GraficaBarras` y `GraficaLineas`, sin cambiar sus firmas), y ajustes de presentación en `AplicacionClub`, `Estilo`, `VentanaPrincipal` y `VentanaLogin`.
+
+**Verificación:** se compilaron las clases que no dependen de la librería. La IA no pudo descargar el `.jar`, así que contrastó el uso de JFreeChart con su código fuente (versión 1.5.5); el equipo compila y ejecuta con el `.jar` en `lib/` antes de entregar.
