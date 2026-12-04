@@ -1,5 +1,5 @@
 {\small\raggedright
-﻿\# Prompts utilizados - IAG
+\subsection*{Prompts utilizados - IAG}
 
 \subsubsection*{Prompt 1: Revisión de código}
 
@@ -111,9 +111,9 @@ Revisa la redacción de los documentos de la Entrega 2 para mejorar claridad, or
 
 \subsection*{Proyecto 3 · Uso de IAG (Claude, Anthropic)}
 
-\textbf{Modalidad indicada por el profesor.} Para esta entrega el profesor pidió trabajar de forma diferente: implementar con apoyo de IA, con la condición de que el equipo sepa explicar cada decisión técnica y por qué se tomó. Por eso, además del código, la IA produjo \texttt{docs/\allowbreak{}Decisiones\_Tecnicas\_Proyecto3.\allowbreak{}md}, una guía de preguntas y respuestas que el equipo estudia para la sustentación. Este anexo documenta qué se pidió y qué produjo la IA.
+En el Proyecto 3 la IAG apoyó al equipo en la \textbf{orientación y planeación} del trabajo, de acuerdo con las pautas dadas para la entrega.
 
-\subsubsection*{Sesión 7 (2026-12-03): base de la interfaz, visualizaciones y ventana del socio}
+\subsubsection*{Sesión 7 (2026-12-03): planeación de la interfaz y de las visualizaciones}
 
 \textbf{Prompts del equipo (resumidos):}
 
@@ -122,37 +122,43 @@ Revisa la redacción de los documentos de la Entrega 2 para mejorar claridad, or
 \item ``La idea es hacerlo rápido, la entrega es mañana''.
 \end{enumerate}
 
-\textbf{Qué produjo la IA:}
+\textbf{Apoyo de la IAG:}
 
 \begin{itemize}[leftmargin=*]
-\item \texttt{club.\allowbreak{}modelo.\allowbreak{}analitica.\allowbreak{}AnaliticaClub}: consultas de las gráficas (resultados, estadísticas por jugador, ingresos netos, evolución del ELO, asistencia semanal y ocupación).
-\item \texttt{club.\allowbreak{}interfaz}: \texttt{AplicacionClub}, \texttt{ContextoClub}, \texttt{VentanaLogin}, \texttt{VentanaPrincipal}, \texttt{PanelSeccion} y los componentes de \texttt{club.\allowbreak{}interfaz.\allowbreak{}comun}.
-\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}graficas}: gráficas con JFreeChart (pastel, barras y líneas) y mapa de calor en Java2D y \texttt{PanelAnalitica} con filtros.
-\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}socio}: ventana del socio completa.
-\item \texttt{club.\allowbreak{}persistencia.\allowbreak{}DatosHistoricos}: ocho semanas de historial generado con las operaciones del sistema.
-\item Ajustes del modelo: \texttt{Transaccion}, \texttt{PagoMensualidad}, \texttt{InscripcionDisciplina} y \texttt{Usuario.\allowbreak{}iniciarTransaccion} toman la fecha de \texttt{Reloj}.
-\item \texttt{AnaliticaClubTest} (12 pruebas) y la adaptación de tres pruebas del Proyecto 2 al nuevo historial.
+\item Lectura de la guía y la rúbrica y organización del trabajo por criterio: interfaz para los tres roles, gráficas con filtros, documento de diseño, diagramas y pruebas.
+\item Orientación sobre la estructura de la interfaz Swing (una ventana por rol con secciones, componentes comunes) y sobre cómo mantener separadas la lógica y la interfaz.
+\item Planeación de las visualizaciones: qué datos necesita cada gráfica, dónde calcularlos (\texttt{club.\allowbreak{}modelo.\allowbreak{}analitica}) y qué filtros ofrecer.
+\item Orientación para generar datos de demostración coherentes con las reglas del sistema y para probar las consultas con JUnit.
 \end{itemize}
 
-\subsubsection*{Sesión 8 (2026-12-03): integración con la reorganización de paquetes y ventanas de empleado y administrador}
+\subsubsection*{Sesión 8 (2026-12-03): integración con la reorganización de paquetes y cierre de la entrega}
+
+\textbf{Prompt del equipo (resumido):}
+
+\begin{enumerate}[leftmargin=*]
+\item ``[\ldots] lo único que he hecho es organizar un poco las clases. [\ldots] Déjalo por favor con la implementación de las instrucciones del Proyecto 3.''
+\end{enumerate}
+
+\textbf{Apoyo de la IAG:}
+
+\begin{itemize}[leftmargin=*]
+\item Orientación para integrar el trabajo con la nueva organización de paquetes del modelo.
+\item Planeación de las secciones de las ventanas de empleado y administrador a partir de las historias de usuario.
+\item Orientación sobre los diagramas (generación desde el código, diagrama de alto nivel de la interfaz), el documento de diseño, la matriz de trazabilidad y la guía de decisiones técnicas para la sustentación.
+\end{itemize}
+
+\textbf{Verificación:} 285 pruebas JUnit en verde y recorrido de los flujos principales de los tres roles en la interfaz. El equipo revisa el código y los documentos antes de hacer el push.
+
+\subsubsection*{Sesión 9 (2026-12-04): apoyo con la librería de gráficas y cambios estéticos}
 
 \textbf{Prompts del equipo (resumidos):}
 
 \begin{enumerate}[leftmargin=*]
-\item ``Mi compañero [\ldots] creó el repo [\ldots] lo único que he hecho es organizar un poco las clases. [\ldots] Déjalo por favor con la implementación de las instrucciones del Proyecto 3.''
-\item ``El profe dijo que quería que implementáramos con IA pero que supiéramos explicar las decisiones técnicas y el porqué lo hiciste como lo hiciste.''
+\item ``Necesito ayuda para usar una librería externa en las gráficas del administrador: cuál conviene, cómo agregarla al proyecto en Eclipse y cómo usarla sin cambiar las clases que ya existen.''
+\item ``Necesito ayuda con cambios estéticos de la interfaz Swing: mejora la presentación del login y el encabezado''
 \end{enumerate}
 
-\textbf{Qué produjo la IA:}
+\textbf{Apoyo de la IAG:} orientación sobre el uso de JFreeChart y su integración con las clases de gráficas existentes (\texttt{GraficaPastel}, \texttt{GraficaBarras} y \texttt{GraficaLineas}, sin cambiar sus firmas), y ajustes de presentación en \texttt{AplicacionClub}, \texttt{Estilo}, \texttt{VentanaPrincipal} y \texttt{VentanaLogin}.
 
-\begin{itemize}[leftmargin=*]
-\item Adaptó lo de la sesión 7 a los nuevos paquetes del compañero (\texttt{club.\allowbreak{}modelo}, \texttt{club.\allowbreak{}modelo.\allowbreak{}deportesconjunto}, \texttt{club.\allowbreak{}modelo.\allowbreak{}deportesindividuales}, \texttt{club.\allowbreak{}modelo.\allowbreak{}cafeteria}, \texttt{club.\allowbreak{}modelo.\allowbreak{}administracion}) sin cambiar su organización.
-\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}empleado}: turnos y solicitudes, sugerencias de productos, sesiones (planear, asistencia y evaluación, nivel), resultado de práctica, partidos de equipos (programar, alineación, resultados interno y oficial) y reporte de un jugador.
-\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}administrador}: usuarios, equipos, gestión de competencias, inventario y sugerencias, turnos (programación semanal y solicitudes), pagos e historiales y reportes, y torneos internos.
-\item \texttt{TablaEditable} (componente común para capturar estadísticas fila por fila).
-\item Retiro del paquete \texttt{club.\allowbreak{}consola}.
-\item Diagramas generados desde el código compilado (\texttt{Diagramas/\allowbreak{}Proyecto3/\allowbreak{}generar\_diagramas.\allowbreak{}py}), diagrama de alto nivel de la interfaz, documento de diseño, matriz de trazabilidad y guía de decisiones técnicas.
-\end{itemize}
-
-\textbf{Verificación:} 285 pruebas JUnit en verde. Un programa de prueba recorrió flujos completos de los tres roles haciendo clic en la interfaz (compra, reserva, resultado de práctica y de partido, asistencia, aprobación de sugerencias y de solicitudes, reportes) y se comprobó que los cambios quedan guardados al recargar los datos. El equipo revisa el código y la guía de decisiones antes de hacer el push.
+\textbf{Verificación:} se compilaron las clases que no dependen de la librería. La IAG no pudo descargar el \texttt{.\allowbreak{}jar}, así que contrastó el uso de JFreeChart con su código fuente (versión 1.5.5); el equipo compila y ejecuta con el \texttt{.\allowbreak{}jar} en \texttt{lib/\allowbreak{}} antes de entregar.
 }

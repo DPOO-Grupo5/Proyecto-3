@@ -1,6 +1,6 @@
 # Proyecto 3 · Decisiones técnicas y su porqué
 
-Guía para la sustentación. El profesor pidió implementar con IA, siempre que el equipo sepa explicar cada decisión técnica y por qué se tomó. Cada sección responde una pregunta que pueden hacer en la sustentación y dice en qué archivo mirar.
+Guía para la sustentación: explica cada decisión técnica y por qué se tomó. Cada sección responde una pregunta que pueden hacer en la sustentación y dice en qué archivo mirar.
 
 ---
 

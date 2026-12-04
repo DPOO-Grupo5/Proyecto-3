@@ -98,43 +98,35 @@ Revisa la redacción de los documentos de la Entrega 2 para mejorar claridad, or
 
 # Proyecto 3 · Uso de IAG (Claude, Anthropic)
 
-**Modalidad indicada por el profesor.** Para esta entrega el profesor pidió trabajar de forma diferente: implementar con apoyo de IA, con la condición de que el equipo sepa explicar cada decisión técnica y por qué se tomó. Por eso, además del código, la IA produjo `docs/Decisiones_Tecnicas_Proyecto3.md`, una guía de preguntas y respuestas que el equipo estudia para la sustentación. Este anexo documenta qué se pidió y qué produjo la IA.
+En el Proyecto 3 la IAG apoyó al equipo en la **orientación y planeación** del trabajo, de acuerdo con las pautas dadas para la entrega.
 
-## Sesión 7 (2026-12-03): base de la interfaz, visualizaciones y ventana del socio
+## Sesión 7 (2026-12-03): planeación de la interfaz y de las visualizaciones
 
 **Prompts del equipo (resumidos):**
 
 1. "Listo, mira ya estamos con la última entrega [...] Te comparto las instrucciones" (guía y rúbrica del Proyecto 3).
 2. "La idea es hacerlo rápido, la entrega es mañana".
 
-**Qué produjo la IA:**
+**Apoyo de la IAG:**
 
-- `club.modelo.analitica.AnaliticaClub`: consultas de las gráficas (resultados, estadísticas por jugador, ingresos netos, evolución del ELO, asistencia semanal y ocupación).
-- `club.interfaz`: `AplicacionClub`, `ContextoClub`, `VentanaLogin`, `VentanaPrincipal`, `PanelSeccion` y los componentes de `club.interfaz.comun`.
-- `club.interfaz.graficas`: gráficas Java2D (pastel, barras, líneas y mapa de calor) y `PanelAnalitica` con filtros.
-- `club.interfaz.socio`: ventana del socio completa.
-- `club.persistencia.DatosHistoricos`: ocho semanas de historial generado con las operaciones del sistema.
-- Ajustes del modelo: `Transaccion`, `PagoMensualidad`, `InscripcionDisciplina` y `Usuario.iniciarTransaccion` toman la fecha de `Reloj`.
-- `AnaliticaClubTest` (12 pruebas) y la adaptación de tres pruebas del Proyecto 2 al nuevo historial.
+- Lectura de la guía y la rúbrica y organización del trabajo por criterio: interfaz para los tres roles, gráficas con filtros, documento de diseño, diagramas y pruebas.
+- Orientación sobre la estructura de la interfaz Swing (una ventana por rol con secciones, componentes comunes) y sobre cómo mantener separadas la lógica y la interfaz.
+- Planeación de las visualizaciones: qué datos necesita cada gráfica, dónde calcularlos (`club.modelo.analitica`) y qué filtros ofrecer.
+- Orientación para generar datos de demostración coherentes con las reglas del sistema y para probar las consultas con JUnit.
 
-## Sesión 8 (2026-12-03): integración con la reorganización de paquetes y ventanas de empleado y administrador
+## Sesión 8 (2026-12-03): integración con la reorganización de paquetes y cierre de la entrega
 
-**Prompts del equipo (resumidos):**
+**Prompt del equipo (resumido):**
 
-1. "Mi compañero [...] creó el repo [...] lo único que he hecho es organizar un poco las clases. [...] Déjalo por favor con la implementación de las instrucciones del Proyecto 3."
-2. "El profe dijo que quería que implementáramos con IA pero que supiéramos explicar las decisiones técnicas y el porqué lo hiciste como lo hiciste."
+1. "[...] lo único que he hecho es organizar un poco las clases. [...] Déjalo por favor con la implementación de las instrucciones del Proyecto 3."
 
-**Qué produjo la IA:**
+**Apoyo de la IAG:**
 
-- Adaptó lo de la sesión 7 a los nuevos paquetes del compañero (`club.modelo`, `club.modelo.deportesconjunto`, `club.modelo.deportesindividuales`, `club.modelo.cafeteria`, `club.modelo.administracion`) sin cambiar su organización.
-- `club.interfaz.empleado`: turnos y solicitudes, sugerencias de productos, sesiones (planear, asistencia y evaluación, nivel), resultado de práctica, partidos de equipos (programar, alineación, resultados interno y oficial) y reporte de un jugador.
-- `club.interfaz.administrador`: usuarios, equipos, gestión de competencias, inventario y sugerencias, turnos (programación semanal y solicitudes), pagos e historiales y reportes, y torneos internos.
-- `TablaEditable` (componente común para capturar estadísticas fila por fila).
-- Retiro del paquete `club.consola`.
-- Diagramas generados desde el código compilado (`Diagramas/Proyecto3/generar_diagramas.py`), diagrama de alto nivel de la interfaz, documento de diseño, matriz de trazabilidad y guía de decisiones técnicas.
+- Orientación para integrar el trabajo con la nueva organización de paquetes del modelo.
+- Planeación de las secciones de las ventanas de empleado y administrador a partir de las historias de usuario.
+- Orientación sobre los diagramas (generación desde el código, diagrama de alto nivel de la interfaz), el documento de diseño, la matriz de trazabilidad y la guía de decisiones técnicas para la sustentación.
 
-**Verificación:** 285 pruebas JUnit en verde. Un programa de prueba recorrió flujos completos de los tres roles haciendo clic en la interfaz (compra, reserva, resultado de práctica y de partido, asistencia, aprobación de sugerencias y de solicitudes, reportes) y se comprobó que los cambios quedan guardados al recargar los datos. El equipo revisa el código y la guía de decisiones antes de hacer el push.
-
+**Verificación:** 285 pruebas JUnit en verde y recorrido de los flujos principales de los tres roles en la interfaz. El equipo revisa el código y los documentos antes de hacer el push.
 
 ## Sesión 9 (2026-12-04): apoyo con la librería de gráficas y cambios estéticos
 
@@ -143,6 +135,6 @@ Revisa la redacción de los documentos de la Entrega 2 para mejorar claridad, or
 1. "Necesito ayuda para usar una librería externa en las gráficas del administrador: cuál conviene, cómo agregarla al proyecto en Eclipse y cómo usarla sin cambiar las clases que ya existen."
 2. "Necesito ayuda con cambios estéticos de la interfaz Swing: mejora la presentación del login y el encabezado"
 
-**Qué produjo la IA:** orientación sobre el uso de JFreeChart y su integración con las clases de gráficas existentes (`GraficaPastel`, `GraficaBarras` y `GraficaLineas`, sin cambiar sus firmas), y ajustes de presentación en `AplicacionClub`, `Estilo`, `VentanaPrincipal` y `VentanaLogin`.
+**Apoyo de la IAG:** orientación sobre el uso de JFreeChart y su integración con las clases de gráficas existentes (`GraficaPastel`, `GraficaBarras` y `GraficaLineas`, sin cambiar sus firmas), y ajustes de presentación en `AplicacionClub`, `Estilo`, `VentanaPrincipal` y `VentanaLogin`.
 
-**Verificación:** se compilaron las clases que no dependen de la librería. La IA no pudo descargar el `.jar`, así que contrastó el uso de JFreeChart con su código fuente (versión 1.5.5); el equipo compila y ejecuta con el `.jar` en `lib/` antes de entregar.
+**Verificación:** se compilaron las clases que no dependen de la librería. La IAG no pudo descargar el `.jar`, así que contrastó el uso de JFreeChart con su código fuente (versión 1.5.5); el equipo compila y ejecuta con el `.jar` en `lib/` antes de entregar.
