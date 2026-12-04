@@ -45,6 +45,7 @@ digraph interfaz_alto_nivel {
     label="club.interfaz.graficas"; style="rounded,dashed"; color="#9AA5B1"; fontsize=14;
     node [fillcolor="#FFF6E0"];
     PanelAnalitica [label="PanelAnalitica\n(4 pestañas con filtros)"];
+    PanelGrafica [label="«abstract»\nPanelGrafica (JPanel + ChartPanel)"];
     Grafica [label="«abstract»\nGrafica (JComponent, Java2D)"];
     GraficaPastel; GraficaBarras; GraficaLineas; MapaCalor;
   }
@@ -87,7 +88,10 @@ digraph interfaz_alto_nivel {
 
   // Herencia de gráficas y nota de herencia de paneles
   edge [arrowhead=empty, arrowtail=none, dir=forward, style=solid];
-  {GraficaPastel GraficaBarras GraficaLineas MapaCalor} -> Grafica;
+  {GraficaPastel GraficaBarras GraficaLineas} -> PanelGrafica;
+  MapaCalor -> Grafica;
+  JFreeChart [shape=component, fillcolor="#F2F2F2", label="JFreeChart 1.5.5\n(lib/jfreechart-1.5.5.jar)"];
+  PanelGrafica -> JFreeChart [arrowhead=vee, style=dashed, label="usa"];
   Nota [shape=note, fillcolor="#FFFBE6", label="Todos los paneles (Panel…) extienden PanelSeccion\ny usan los componentes de club.interfaz.comun"];
   Nota -> PanelSeccion [arrowhead=empty, style=dashed];
 

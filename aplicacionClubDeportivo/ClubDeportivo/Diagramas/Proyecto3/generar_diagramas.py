@@ -253,7 +253,7 @@ def main():
         generar("interfaz_detallado_" + paq.split(".")[-1], "Interfaz gráfica (detallado): ventana y paneles del " + titulo,
                 [n for n in interfaz if paquete(n) == paq], clases, textos, True,
                 externas=["club.interfaz.PanelSeccion", "club.interfaz.VentanaPrincipal"], dependencias=False, columnas=3)
-    generar("interfaz_detallado_graficas", "Visualizaciones (detallado): gráficas Java2D, panel de filtros y analítica del dominio",
+    generar("interfaz_detallado_graficas", "Visualizaciones (detallado): gráficas con JFreeChart, mapa de calor en Java2D, panel de filtros y analítica del dominio",
             [n for n in interfaz if paquete(n) == "club.interfaz.graficas"] + [n for n in clases if n.startswith("club.modelo.analitica")],
             clases, textos, True, externas=["club.interfaz.PanelSeccion", "club.modelo.SistemaClub"], dependencias=True)
     # 3. Alto nivel del sistema completo (todas las clases, agrupadas por paquete).

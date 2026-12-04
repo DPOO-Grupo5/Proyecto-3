@@ -51,6 +51,7 @@ digraph "sistema_alto_nivel" {
     "club.interfaz.graficas.GraficaPastel" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF6E0"><b>GraficaPastel</b></td></tr></table>>];
     "club.interfaz.graficas.MapaCalor" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF6E0"><b>MapaCalor</b></td></tr></table>>];
     "club.interfaz.graficas.PanelAnalitica" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF6E0"><b>PanelAnalitica</b></td></tr></table>>];
+    "club.interfaz.graficas.PanelGrafica" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#FFF6E0"><font point-size="10">&lt;&lt;abstract&gt;&gt;<br/></font><b>PanelGrafica</b></td></tr></table>>];
   }
   subgraph "cluster_5" { label="club.interfaz.socio"; style="rounded,dashed"; color="#9AA5B1"; fontsize=12;
     "club.interfaz.socio.PanelConvocatorias" [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4"><tr><td bgcolor="#F5EEF8"><b>PanelConvocatorias</b></td></tr></table>>];
@@ -224,9 +225,9 @@ digraph "sistema_alto_nivel" {
   "club.interfaz.empleado.PanelTurnos" -> "club.interfaz.comun.ModeloTabla" [arrowhead=vee];
   "club.interfaz.empleado.PanelTurnos" -> "club.interfaz.comun.Selector" [arrowhead=vee];
   "club.interfaz.empleado.VentanaEmpleado" -> "club.interfaz.VentanaPrincipal" [arrowhead=empty];
-  "club.interfaz.graficas.GraficaBarras" -> "club.interfaz.graficas.Grafica" [arrowhead=empty];
-  "club.interfaz.graficas.GraficaLineas" -> "club.interfaz.graficas.Grafica" [arrowhead=empty];
-  "club.interfaz.graficas.GraficaPastel" -> "club.interfaz.graficas.Grafica" [arrowhead=empty];
+  "club.interfaz.graficas.GraficaBarras" -> "club.interfaz.graficas.PanelGrafica" [arrowhead=empty];
+  "club.interfaz.graficas.GraficaLineas" -> "club.interfaz.graficas.PanelGrafica" [arrowhead=empty];
+  "club.interfaz.graficas.GraficaPastel" -> "club.interfaz.graficas.PanelGrafica" [arrowhead=empty];
   "club.interfaz.graficas.MapaCalor" -> "club.interfaz.graficas.Grafica" [arrowhead=empty];
   "club.interfaz.graficas.PanelAnalitica" -> "club.interfaz.PanelSeccion" [arrowhead=empty];
   "club.interfaz.graficas.PanelAnalitica" -> "club.interfaz.graficas.GraficaPastel" [arrowhead=vee];
@@ -422,6 +423,7 @@ digraph "sistema_alto_nivel" {
   "club.interfaz.empleado.PanelAnaliticaJugador" -> "club.interfaz.empleado.PanelTurnos" [style=invis];
   "club.interfaz.empleado.PanelPartidos" -> "club.interfaz.empleado.VentanaEmpleado" [style=invis];
   "club.interfaz.graficas.Grafica" -> "club.interfaz.graficas.PanelAnalitica" [style=invis];
+  "club.interfaz.graficas.GraficaBarras" -> "club.interfaz.graficas.PanelGrafica" [style=invis];
   "club.interfaz.socio.PanelConvocatorias" -> "club.interfaz.socio.PanelReservas" [style=invis];
   "club.interfaz.socio.PanelDesempeno" -> "club.interfaz.socio.VentanaSocio" [style=invis];
   "club.modelo.competencias.Competencia" -> "club.modelo.competencias.FormatoLiga" [style=invis];

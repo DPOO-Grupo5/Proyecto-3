@@ -60,7 +60,7 @@ El Proyecto 3 reemplaza las aplicaciones de consola del Proyecto 2 por una \text
 \toprule\textbf{Entrega} & \textbf{Evolución del sistema}\\\midrule\endhead
 Proyecto 1 & Análisis del dominio del club, requerimientos y diseño inicial: usuarios, deportes de conjunto, academias individuales, instalaciones, tienda y cafetería. Persistencia en archivos planos.\\
 Proyecto 2 & Cumplimiento total del banco de historias, torneos internos, separación entre lógica (\cl{club.modelo}) y consola, pruebas JUnit (273) y persistencia CSV por reflexión.\\
-Proyecto 3 & Interfaz gráfica Swing (\cl{club.interfaz}), consultas analíticas en el dominio (\cl{club.modelo.analitica}), gráficas Java2D con filtros, historial de demostración generado con las reglas del sistema y 285 pruebas.\\
+Proyecto 3 & Interfaz gráfica Swing (\cl{club.interfaz}), consultas analíticas en el dominio (\cl{club.modelo.analitica}), gráficas con filtros (JFreeChart y Java2D), historial de demostración generado con las reglas del sistema y 285 pruebas.\\
 \bottomrule
 \end{longtable}
 
@@ -71,7 +71,7 @@ Las historias de usuario, con entradas, salidas y criterios, siguen documentadas
 \subsection{Capas}
 \begin{center}
 \begin{tikzpicture}[font=\small, caja/.style={draw=seneca,fill=suave,rounded corners,minimum width=11.5cm,minimum height=11mm,align=center}]
-\node[caja] (i) at (0,0) {\textbf{Interfaz gráfica} (\cl{club.interfaz.*}): ventanas, paneles, formularios y gráficas Java2D};
+\node[caja] (i) at (0,0) {\textbf{Interfaz gráfica} (\cl{club.interfaz.*}): ventanas, paneles, formularios y gráficas (JFreeChart)};
 \node[caja] (l) at (0,-1.7) {\textbf{Lógica del dominio} (\cl{club.modelo.*}): reglas del club y consultas analíticas};
 \node[caja] (p) at (0,-3.4) {\textbf{Persistencia} (\cl{club.persistencia}): CSV por reflexión y datos de demostración};
 \draw[-{Latex},thick] (i) -- node[right,font=\footnotesize]{llama operaciones y consultas; recibe resultados o excepciones con el motivo} (l);
@@ -89,7 +89,7 @@ En el Proyecto 3 el modelo se reorganizó por subdominio (el compañero de equip
 \cl{club.interfaz.socio} & 7 & \textbf{Nuevo.} Ventana del socio y sus seis paneles propios.\\
 \cl{club.interfaz.empleado} & 7 & \textbf{Nuevo.} Ventana de entrenadores y fisioterapeutas y sus seis paneles.\\
 \cl{club.interfaz.administrador} & 8 & \textbf{Nuevo.} Ventana del administrador y sus siete paneles.\\
-\cl{club.interfaz.graficas} & 6 & \textbf{Nuevo.} Gráficas con JFreeChart (\cl{PanelGrafica} y sus tres subclases) y el mapa de calor en Java2D (\cl{Grafica} y \cl{MapaCalor}) y \cl{PanelAnalitica} con los filtros.\\
+\cl{club.interfaz.graficas} & 7 & \textbf{Nuevo.} Gráficas con JFreeChart (\cl{PanelGrafica} y sus tres subclases) y el mapa de calor en Java2D (\cl{Grafica} y \cl{MapaCalor}) y \cl{PanelAnalitica} con los filtros.\\
 \cl{club.modelo} & 2 & \cl{SistemaClub} (registro central) y \cl{Reloj} (reloj del sistema que las pruebas pueden fijar).\\
 \cl{club.modelo.analitica} & 1 (+3) & \textbf{Nuevo.} \cl{AnaliticaClub}: consultas de las visualizaciones, sin dependencias de Swing.\\
 \cl{club.modelo.usuarios} & 6 & Usuarios: socio, empleados (entrenador, fisioterapeuta) y administrador.\\
@@ -104,7 +104,7 @@ En el Proyecto 3 el modelo se reorganizó por subdominio (el compañero de equip
 \cl{club.persistencia} & 3 & \cl{ArchivoPlano}, \cl{DatosIniciales} y \textbf{nuevo} \cl{DatosHistoricos}.\\
 \bottomrule
 \end{longtable}
-En total, 126 clases (unas 11\,350 líneas; 4\,630 de la interfaz). La consola del Proyecto 2 (\cl{club.consola}) se retiró: la guía pide que la interfaz ya no sea de consola.
+En total, 127 clases (unas 11\,330 líneas; 4\,610 de la interfaz). La consola del Proyecto 2 (\cl{club.consola}) se retiró: la guía pide que la interfaz ya no sea de consola.
 
 \subsection{Diagrama de clases de alto nivel del sistema}
 La Figura~\ref{fig:sistema} incluye todas las clases del sistema (dominio, persistencia e interfaz) agrupadas por paquete, con herencia y asociaciones. Se genera a partir del código compilado con \cl{Diagramas/Proyecto3/generar\_diagramas.py}, de modo que siempre coincide con la implementación; la imagen en resolución completa permite acercarse a cada paquete. El diagrama de alto nivel del dominio elaborado en el Proyecto 2 (Figura~\ref{fig:dominio}) sigue vigente en sus clases y relaciones (en el Proyecto 3 solo cambiaron los paquetes) y se complementa con el paquete \cl{club.modelo.analitica}. Las figuras de diagramas se incluyen en formato vectorial: en el PDF se puede acercar sin perder nitidez.
@@ -314,7 +314,7 @@ Complementaria: mapa de calor & Horas de ocupación por día y franja (\cl{ocupa
 \ret{s}{a}{3.3}{partidos finalizados}
 \ret{a}{p}{3.9}{ConteoResultados (V, E, D)}
 \msg{p}{g}{4.5}{setTitulo(...); setDatos(mapa, colores)}
-\ret{g}{u}{5.2}{repaint(): pastel con porcentajes y ayudas}
+\ret{g}{u}{5.2}{nuevo conjunto de datos: JFreeChart redibuja el pastel}
 \end{tikzpicture}
 \end{center}
 
