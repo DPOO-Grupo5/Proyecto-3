@@ -1,0 +1,6 @@
+id;Usuario.login;Usuario.nombre;Usuario.puntosFidelidad;Usuario.password;Usuario.descuento;Usuario.codigoGuardado;Usuario.transacciones;Empleado.codigoDescuento;Empleado.turnos;Empleado.solicitudes;Empleado.sugerencias;Empleado.codigoDesactivado;Entrenador.sesiones;Entrenador.disciplinas;Entrenador.reservas
+3;entrenador4.demo;Sofía Martínez;0;pbkdf2$120000$VXmuvMVvMqDz4WAYaP1SIA\=\=$ARKHJvC3s/p/nooSRGNJ88G7KYT0Z3/B6+hQkufZor0\=;0.0;;[];ENTRE4;@78|@79|@80|@81|@82|@83;[];[];false;[];[];[]
+4;entrenador.demo;Carlos Rojas;0;pbkdf2$120000$lN23U13ZDIiLLsyETn+KTQ\=\=$1DZW1s4AVIXp/vGgsyarnaOLzNrv1d9YopOUcOVWceM\=;0.0;;[];ENTRE15;@84|@85|@86|@87|@88|@89;[];[];false;@90|@91|@92|@93|@94|@95|@96|@97|@98|@99|@100|@101|@102|@103|@104|@105|@106;[];[]
+7;entrenador3.demo;Andrés Pérez;0;pbkdf2$120000$Tef+FysJxQ4LKH9PhRqR4Q\=\=$l5Tza0bw/bWgdoBytsqV8OSVDcKF8bUm0Khj7dRh/Mg\=;0.0;;[];ENTRE3;@173|@174|@175|@176|@177|@178;[];[];false;@144|@145|@146|@147|@148|@149|@150|@151|@152|@153|@154|@155|@156|@157|@158|@159;[];[]
+11;entrenador5.demo;Diego Castro;0;pbkdf2$120000$vz4gkmfydZWXO1JL9c/ArA\=\=$J0dHGeX68hXoAjwYOC9PS/LIQ4/H5KIJtS9BScnhEvs\=;0.0;;[];ENTRE5;@269|@270;@271;[];false;[];[];[]
+21;entrenador2.demo;Laura Gómez;0;pbkdf2$120000$dFa1VLKOEXi3+mZF1f+/yQ\=\=$dY6+JkJovNo9W6scQWRCzWggaYcNvaN94EpYrKM0ACk\=;0.0;;[];ENTRE2;@490|@491|@492|@493|@494|@495;[];[];false;[];[];[]

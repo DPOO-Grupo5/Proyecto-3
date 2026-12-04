@@ -1,0 +1,11 @@
+id;InscripcionTorneo.torneo;InscripcionTorneo.nombre;InscripcionTorneo.afiliacion;InscripcionTorneo.equipo;InscripcionTorneo.integrantes;InscripcionTorneo.integrantesExternos;InscripcionTorneo.puntajeDesempeno;InscripcionTorneo.fechaInscripcion;InscripcionTorneo.estado;InscripcionTorneo.prioritaria;InscripcionTorneo.valorInscripcion;InscripcionTorneo.posicionFinal;InscripcionTorneo.premioEfectivo;InscripcionTorneo.beneficiariosPremio;InscripcionTorneo.beneficiariosExternosPremio;InscripcionTorneo.bonoOtorgado
+655;@68;Ana Torres;Club Deportivo Séneca;;@8;[];1000;2026-12-03T18:38:19.887487797;INSCRITA;true;0.0;0;0.0;[];[];0.0
+656;@68;Diego Castro;Empleado;;@11;[];0;2026-12-03T18:38:19.892870756;INSCRITA;false;0.0;0;0.0;[];[];0.0
+657;@68;María Gómez;Universidad de los Andes;;[];María Gómez;1000;2026-12-03T18:38:19.892987984;INSCRITA;true;0.0;0;0.0;[];[];0.0
+658;@69;Ana Torres / Juan Medina;Club Deportivo Séneca;;@8|@5;[];1000;2026-12-03T18:38:19.893313214;INSCRITA;true;0.0;0;0.0;[];[];0.0
+659;@70;Séneca Fútbol A;Club Deportivo Séneca;@26;@8|@24|@15|@17|@19|@20|@10|@12;[];0;2026-12-03T18:38:19.893397172;INSCRITA;true;50000.0;0;0.0;[];[];0.0
+660;@70;Séneca Fútbol B;Club Deportivo Séneca;@27;@13|@14|@22|@23|@25|@16|@18|@5;[];0;2026-12-03T18:38:19.893503622;INSCRITA;false;50000.0;0;0.0;[];[];0.0
+661;@71;Ana Torres;Club Deportivo Séneca;;@8;[];1000;2026-10-18T10:00;INSCRITA;true;20000.0;1;80000.0;@8;[];0.0
+662;@71;Juan Medina;Club Deportivo Séneca;;@5;[];1000;2026-10-18T10:00;INSCRITA;false;20000.0;3;0.0;[];[];0.0
+663;@71;Pablo Ríos;Club Deportivo Séneca;;@24;[];1000;2026-10-18T10:00;INSCRITA;false;20000.0;2;0.0;[];[];0.0
+664;@71;Camila Vargas;Club Deportivo Séneca;;@15;[];1000;2026-10-18T10:00;INSCRITA;false;20000.0;4;0.0;[];[];0.0

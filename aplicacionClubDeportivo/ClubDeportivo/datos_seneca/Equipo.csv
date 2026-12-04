@@ -1,0 +1,3 @@
+id;EquipoCompetencia.nombre;Equipo.cupoMaximo;Equipo.activo;Equipo.categoria;Equipo.deporte;Equipo.inscripciones;Equipo.partidosInternos
+26;Séneca Fútbol A;12;true;@628;@629;@201|@566|@336|@392|@443|@469|@251|@273;@630|@631|@632|@633|@634|@635|@636|@637|@638
+27;Séneca Fútbol B;12;true;@628;@629;@292|@312|@503|@534|@609|@363|@417|@114;@630|@631|@632|@633|@634|@635|@636|@637|@638

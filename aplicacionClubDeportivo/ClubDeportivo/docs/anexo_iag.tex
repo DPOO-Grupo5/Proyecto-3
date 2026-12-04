@@ -1,0 +1,158 @@
+{\small\raggedright
+﻿\# Prompts utilizados - IAG
+
+\subsubsection*{Prompt 1: Revisión de código}
+
+Actúa como asistente académico para apoyar la revisión del código Java de la Entrega 2. Contrasta su implementación con los requisitos y señala errores, validaciones faltantes o inconsistencias, indicando el archivo y una sugerencia. No inventes requisitos ni modifiques el código. El equipo evalúa las sugerencias y conserva las decisiones y la autoría del proyecto.
+
+\subsubsection*{Prompt 2: Revisión de consistencia}
+
+Compara el código, el README, los diagramas y el documento de diseño de la Entrega 2. Señala brevemente coincidencias, discrepancias y aspectos pendientes de comprobar, usando solo la información proporcionada. No presentes como implementado algo que no tenga evidencia. El equipo toma las decisiones finales sobre el proyecto.
+
+\subsubsection*{Prompt 3: Revisión de redacción}
+
+Revisa la redacción de los documentos de la Entrega 2 para mejorar claridad, ortografía, organización y coherencia. No cambies el sentido técnico ni inventes información. Presenta sugerencias y deja que el equipo decida qué cambios incorporar.
+
+
+---
+
+\subsection*{Proyecto 2 · Uso de IAG (Claude, Anthropic)}
+
+\subsubsection*{Sesión 1 (2026-11-08): diagnóstico y estructura de consola}
+
+\textbf{Prompts del equipo (resumidos en orden):}
+
+\begin{enumerate}[leftmargin=*]
+\item ``Tengo que comenzar a construir mi proyecto-2 de DPOO. Te comparto lo que hicimos en la entrega 2 (.md), la guía con las instrucciones del proyecto-2, el banco de historias de usuario y la rúbrica. Avísame qué más necesitas y qué podemos hacer.''
+\item Se compartió el repositorio \texttt{DPOO-Grupo5/\allowbreak{}Proyecto-1} y el PDF de la Entrega 2, y se pidió un diagnóstico.
+\item ``Sí, sigamos con la matriz completa de las 53 historias.'' (Se indicó: no hacer push, retirar \texttt{MainSocio}/\texttt{MainEmpleado} de Swing y enfocarse en lo que pide la rúbrica.)
+\item ``Sí, perfecto, vamos por ello'' (estructura de tres \texttt{main} de consola, JUnit y primeras pruebas).
+\end{enumerate}
+
+\textbf{Qué produjo la IA:}
+
+\begin{itemize}[leftmargin=*]
+\item Una matriz de trazabilidad de las 53 historias del banco oficial frente al código (\texttt{docs/\allowbreak{}MATRIZ\_TRAZABILIDAD\_HU.\allowbreak{}md}), hecha con revisión estática del código.
+\item La reorganización de la consola: \texttt{ConsolaBase}, \texttt{ConsolaComprador}, \texttt{EntradaConsola}, \texttt{Menu}, \texttt{Formatos}, \texttt{VistaDesempeno}, \texttt{MainSocio}, \texttt{MainEmpleado} y \texttt{MainAdministrador}. Los cuerpos de las operaciones se trasladaron sin cambiar su comportamiento desde la antigua \texttt{Consola.\allowbreak{}java}.
+\item Consultas trasladadas de la consola al modelo: \texttt{SistemaClub.\allowbreak{}getSocios/\allowbreak{}getEmpleados/\allowbreak{}getEntrenadores/\allowbreak{}getEquiposActivos/\allowbreak{}obtenerDeporte/\allowbreak{}obtenerCategoria}. Los datos de demostración pasaron a \texttt{persistencia.\allowbreak{}DatosIniciales}.
+\item La configuración de JUnit 4 y 40 pruebas: \texttt{SistemaClubTest}, \texttt{ArchivoPlanoTest} e \texttt{Historias{Socio,Empleado,Administrador}Test}.
+\end{itemize}
+
+\textbf{Verificación:} compilación, las 40 pruebas pasan y se probaron las tres aplicaciones con entradas simuladas, incluido el ciclo guardar → reiniciar → cargar.
+
+\subsubsection*{Sesión 2 (2026-11-08): brechas de prioridad alta (compras, turnos, mensualidades y partidos oficiales)}
+
+\textbf{Prompt del equipo (resumido):} ``Probé los tests y los main y todo bien. Horario de atención: 5:00 a. m. a 11:00 p. m. Los puntos y el bono cuentan como promoción y no se acumulan. Los partidos oficiales se siguen generando automáticamente en el calendario, pero con visto bueno del administrador, sin complicar mucho la implementación.''
+
+\textbf{Qué produjo la IA:}
+
+\begin{itemize}[leftmargin=*]
+\item Primero las pruebas JUnit, a partir de los criterios del banco (fase roja), y después la implementación de HU-S02, S15, S16, S17, E03, E06, A16, A19 y T09.
+\item Cambios en el modelo: \texttt{TipoPromocion} (una sola promoción por compra), \texttt{Transaccion.\allowbreak{}aplicarCodigoDescuento} y \texttt{redimirPuntos} (1 punto = \$1), puntos truncados, \texttt{Empleado.\allowbreak{}isCodigoActivo}, \texttt{Turno.\allowbreak{}APERTURA/\allowbreak{}CIERRE} (05:00–23:00), \texttt{PagoMensualidad}, \texttt{PartidoCompetencia.\allowbreak{}programar} (visto bueno) y \texttt{Entrenador.\allowbreak{}registrarResultadoOficial}.
+\item Correcciones en \texttt{ArchivoPlano}: los \texttt{enum} se guardan por nombre, y las colecciones ausentes en CSV antiguos se cargan vacías.
+\item Ajustes en la consola: código de descuento en tienda y cafetería para todos los usuarios, compra en cafetería para empleados, opciones de visto bueno y de pago de mensualidad para el administrador.
+\end{itemize}
+
+\textbf{Verificación:} 75 pruebas JUnit pasan. Se introdujeron tres errores a propósito (redondear puntos, omitir el control del entrenador responsable y permitir solicitudes duplicadas) y cada uno fue detectado por las pruebas. También se probaron las aplicaciones de consola con entradas simuladas sobre los datos existentes.
+
+\subsubsection*{Sesión 3 (2026-11-08): programación semanal de turnos}
+
+\textbf{Prompt del equipo:} ``Para A11, el club solo funciona de lunes a sábado.''
+
+\textbf{Qué produjo la IA:} primero las pruebas (HU-E03 sin domingo, E04, A11 y A12) y después \texttt{ProgramacionSemanal} (borrador, bloques sin cobertura y publicación), el motivo de rechazo en \texttt{SolicitudCambioTurno}, el horario de atención de lunes a sábado en \texttt{Turno} y un editor de la programación en \texttt{MainAdministrador}, que reemplaza a ``Asignar turno'' porque esa opción no validaba la cobertura.
+
+\textbf{Verificación:} 86 pruebas JUnit pasan. Se introdujeron dos errores a propósito (aceptar un solo entrenador y abrir los domingos) y ambos fueron detectados.
+
+\subsubsection*{Sesión 4 (2026-11-08): datos de demostración coherentes}
+
+\textbf{Prompt del equipo:} ``Sí, adelante. Me parece una decisión viable contar con datos que sean congruentes con nuestras implementaciones.''
+
+\textbf{Qué produjo la IA:} una versión nueva de \texttt{DatosIniciales}: siete empleados con una programación que cumple la cobertura, dieciséis socios, dos equipos de fútbol completos, academias, productos y una liga con un partido programado y dos propuestos. También \texttt{DatosInicialesTest}, que verifica que esos datos cumplen las reglas, y la carpeta \texttt{datos\_seneca}, regenerada con la propia aplicación.
+
+\textbf{Verificación:} 91 pruebas JUnit pasan. Además se recorrieron en consola el registro de un resultado oficial, el visto bueno de un partido propuesto con la tabla de posiciones y la aprobación de un cambio de turno.
+
+\subsubsection*{Sesión 5 (2026-11-08): práctica, partidos internos, sesiones y bajas}
+
+\textbf{Prompt del equipo:} ``Vale, hagámoslo'' (brechas de prioridad alta: S04, S07, T10, T01–T08, A05).
+
+\textbf{Qué produjo la IA:} primero las pruebas (\texttt{HistoriasPracticaTest}, \texttt{HistoriasPartidoInternoTest} y \texttt{HistoriasSesionesTest}, más casos en las de administrador y entrenador) y después la implementación:
+\begin{itemize}[leftmargin=*]
+\item \texttt{Reloj}, para las reglas que dependen de la hora actual y para fijarla en las pruebas.
+\item Partido de práctica sobre una reserva, con lados, validación de agenda y sets por disciplina.
+\item Historial de prácticas.
+\item Partido interno en pasos: programar, alinear y registrar el resultado.
+\item Alineación en partidos internos y oficiales.
+\item Sesiones de equipo y de academia con sus validaciones, asistencia solo en sesiones finalizadas y evaluación por separado.
+\item Baja de jugadores y consulta de convocatorias (S08).
+\item Ajustes de los menús del socio, del entrenador y del administrador.
+\end{itemize}
+
+\textbf{Verificación:} 143 pruebas JUnit pasan. Se introdujeron cinco errores a propósito (agenda, sets en tenis de mesa, estadísticas sin alineación, asistencia antes de terminar la sesión y baja con nómina en curso) y todos fueron detectados. En consola se recorrieron: reserva, partido de práctica, resultado e historial; y partido interno programado, alineado, rechazado antes de jugarse y registrado después con una tarjeta roja que impide alinear a la jugadora en el siguiente partido.
+
+\subsubsection*{Sesión 6 (2026-11-15): corrida final, historias de usuario y documento de diseño}
+
+\textbf{Prompts del equipo (resumidos):}
+
+\begin{enumerate}[leftmargin=*]
+\item ``Creo que mis compañeros ya implementaron el resto, podemos decirle al agente que haga la última corrida, ajuste lo que falte sin complicarse mucho y sin hacer nuevas implementaciones garantizando la trazabilidad del entregable. Que actualice el documento de latex y tenga en cuenta lo de la documentación que esté en la rúbrica [\ldots] 'Creo que falta es crear un documento de algo de historias de usuario y actualizar la documentación'.''
+\end{enumerate}
+
+\textbf{Qué produjo la IA:}
+
+\begin{itemize}[leftmargin=*]
+\item Corrida final: compilación, 273 pruebas JUnit en verde (\texttt{club.\allowbreak{}TodasLasPruebas}) y prueba de las tres consolas con los datos de demostración.
+\item Auditoría del módulo de torneos implementado por el equipo frente al enunciado. Único ajuste: en \texttt{MainAdministrador} (torneos → gestionar) se agregó la opción 8 «Retirar una inscripción», que llama al método existente \texttt{TorneoInterno.\allowbreak{}retirar}, para que los externos y universitarios inscritos por el administrador puedan salirse antes del inicio. No se agregó lógica nueva.
+\item Actualización de la matriz de trazabilidad (53 historias del banco y 12 de torneos, todas verificadas con pruebas).
+\item \texttt{docs/\allowbreak{}Historias\_de\_Usuario\_Proyecto2.\allowbreak{}tex/\allowbreak{}.\allowbreak{}pdf}: banco oficial con entradas, salidas y cambios frente a la Entrega 2; 12 historias nuevas de torneos con rol–acción–beneficio, Dado–Cuando–Entonces, INVEST, entradas y salidas.
+\item \texttt{docs/\allowbreak{}Documento\_Diseno\_Proyecto2.\allowbreak{}tex/\allowbreak{}.\allowbreak{}pdf}: documento de diseño actualizado (no existía la fuente LaTeX en el repositorio, así que se creó a partir del PDF de la Entrega 2 y del código actual).
+\end{itemize}
+
+\textbf{Verificación:} el equipo revisa los documentos antes de hacer el push. Si otros integrantes usaron IAG para el módulo de torneos, deben agregar aquí sus prompts.
+
+\subsection*{Proyecto 3 · Uso de IAG (Claude, Anthropic)}
+
+\textbf{Modalidad indicada por el profesor.} Para esta entrega el profesor pidió trabajar de forma diferente: implementar con apoyo de IA, con la condición de que el equipo sepa explicar cada decisión técnica y por qué se tomó. Por eso, además del código, la IA produjo \texttt{docs/\allowbreak{}Decisiones\_Tecnicas\_Proyecto3.\allowbreak{}md}, una guía de preguntas y respuestas que el equipo estudia para la sustentación. Este anexo documenta qué se pidió y qué produjo la IA.
+
+\subsubsection*{Sesión 7 (2026-12-03): base de la interfaz, visualizaciones y ventana del socio}
+
+\textbf{Prompts del equipo (resumidos):}
+
+\begin{enumerate}[leftmargin=*]
+\item ``Listo, mira ya estamos con la última entrega [\ldots] Te comparto las instrucciones'' (guía y rúbrica del Proyecto 3).
+\item ``La idea es hacerlo rápido, la entrega es mañana''.
+\end{enumerate}
+
+\textbf{Qué produjo la IA:}
+
+\begin{itemize}[leftmargin=*]
+\item \texttt{club.\allowbreak{}modelo.\allowbreak{}analitica.\allowbreak{}AnaliticaClub}: consultas de las gráficas (resultados, estadísticas por jugador, ingresos netos, evolución del ELO, asistencia semanal y ocupación).
+\item \texttt{club.\allowbreak{}interfaz}: \texttt{AplicacionClub}, \texttt{ContextoClub}, \texttt{VentanaLogin}, \texttt{VentanaPrincipal}, \texttt{PanelSeccion} y los componentes de \texttt{club.\allowbreak{}interfaz.\allowbreak{}comun}.
+\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}graficas}: gráficas Java2D (pastel, barras, líneas y mapa de calor) y \texttt{PanelAnalitica} con filtros.
+\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}socio}: ventana del socio completa.
+\item \texttt{club.\allowbreak{}persistencia.\allowbreak{}DatosHistoricos}: ocho semanas de historial generado con las operaciones del sistema.
+\item Ajustes del modelo: \texttt{Transaccion}, \texttt{PagoMensualidad}, \texttt{InscripcionDisciplina} y \texttt{Usuario.\allowbreak{}iniciarTransaccion} toman la fecha de \texttt{Reloj}.
+\item \texttt{AnaliticaClubTest} (12 pruebas) y la adaptación de tres pruebas del Proyecto 2 al nuevo historial.
+\end{itemize}
+
+\subsubsection*{Sesión 8 (2026-12-03): integración con la reorganización de paquetes y ventanas de empleado y administrador}
+
+\textbf{Prompts del equipo (resumidos):}
+
+\begin{enumerate}[leftmargin=*]
+\item ``Mi compañero [\ldots] creó el repo [\ldots] lo único que he hecho es organizar un poco las clases. [\ldots] Déjalo por favor con la implementación de las instrucciones del Proyecto 3.''
+\item ``El profe dijo que quería que implementáramos con IA pero que supiéramos explicar las decisiones técnicas y el porqué lo hiciste como lo hiciste.''
+\end{enumerate}
+
+\textbf{Qué produjo la IA:}
+
+\begin{itemize}[leftmargin=*]
+\item Adaptó lo de la sesión 7 a los nuevos paquetes del compañero (\texttt{club.\allowbreak{}modelo}, \texttt{club.\allowbreak{}modelo.\allowbreak{}deportesconjunto}, \texttt{club.\allowbreak{}modelo.\allowbreak{}deportesindividuales}, \texttt{club.\allowbreak{}modelo.\allowbreak{}cafeteria}, \texttt{club.\allowbreak{}modelo.\allowbreak{}administracion}) sin cambiar su organización.
+\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}empleado}: turnos y solicitudes, sugerencias de productos, sesiones (planear, asistencia y evaluación, nivel), resultado de práctica, partidos de equipos (programar, alineación, resultados interno y oficial) y reporte de un jugador.
+\item \texttt{club.\allowbreak{}interfaz.\allowbreak{}administrador}: usuarios, equipos, gestión de competencias, inventario y sugerencias, turnos (programación semanal y solicitudes), pagos e historiales y reportes, y torneos internos.
+\item \texttt{TablaEditable} (componente común para capturar estadísticas fila por fila).
+\item Retiro del paquete \texttt{club.\allowbreak{}consola}.
+\item Diagramas generados desde el código compilado (\texttt{Diagramas/\allowbreak{}Proyecto3/\allowbreak{}generar\_diagramas.\allowbreak{}py}), diagrama de alto nivel de la interfaz, documento de diseño, matriz de trazabilidad y guía de decisiones técnicas.
+\end{itemize}
+
+\textbf{Verificación:} 285 pruebas JUnit en verde. Un programa de prueba recorrió flujos completos de los tres roles haciendo clic en la interfaz (compra, reserva, resultado de práctica y de partido, asistencia, aprobación de sugerencias y de solicitudes, reportes) y se comprobó que los cambios quedan guardados al recargar los datos. El equipo revisa el código y la guía de decisiones antes de hacer el push.
+}
