@@ -1,6 +1,7 @@
 package club.interfaz;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 
 import javax.swing.BorderFactory;
@@ -39,22 +40,28 @@ public class VentanaLogin extends JFrame {
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         JPanel tarjeta = new JPanel(new BorderLayout(0, 12));
         tarjeta.setBackground(Estilo.FONDO);
-        tarjeta.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Estilo.BORDE), Estilo.margen(24)));
+        tarjeta.setBorder(Estilo.margen(24));
         JLabel titulo = Estilo.titulo("Club Deportivo Séneca");
+        titulo.setHorizontalAlignment(JLabel.CENTER);
         tarjeta.add(titulo, BorderLayout.NORTH);
         JButton entrar = Estilo.botonPrincipal("Ingresar");
         entrar.addActionListener(e -> ingresar());
         password.addActionListener(e -> ingresar());
-        Formulario f = new Formulario().campo("Usuario:", login).campo("Contraseña:", password).botones(entrar)
-                .completo(Estilo.ayuda("Socios, empleados y administrador ingresan por aquí; se abre la ventana de su rol.<br>"
-                        + "Datos en: " + contexto.getCarpeta()));
+        JPanel botonEntrar = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        botonEntrar.setOpaque(false);
+        botonEntrar.add(entrar);
+        Formulario f = new Formulario().campo("Usuario:", login).campo("Contraseña:", password).completo(botonEntrar)
+                .completo(Estilo.ayuda("<div style='width:260px; text-align:center'>Socios, empleados y administrador ingresan por aquí; se abre la ventana de su rol.<br>"
+                        + "Datos en: " + contexto.getCarpeta() + "</div>"));
         tarjeta.add(f, BorderLayout.CENTER);
         JPanel fondo = new JPanel(new GridBagLayout());
         fondo.setBackground(Estilo.PRIMARIO_CLARO);
         fondo.add(tarjeta);
         setContentPane(fondo);
         getRootPane().setDefaultButton(entrar);
-        setSize(520, 360);
+        pack();
+        setSize(Math.max(getWidth() + 120, 520), getHeight() + 60);
+        setMinimumSize(getSize());
         setLocationRelativeTo(null);
     }
 

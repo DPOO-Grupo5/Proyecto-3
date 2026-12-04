@@ -142,10 +142,8 @@ public abstract class VentanaPrincipal extends JFrame {
     // =============================================================== ENCABEZADO Y SESIÓN
     private JPanel encabezado(String rol) {
         JPanel p = new JPanel(new BorderLayout());
-        p.setBackground(Estilo.PRIMARIO);
         p.setBorder(BorderFactory.createEmptyBorder(10, 16, 10, 16));
         JLabel nombre = new JLabel("Club Deportivo Séneca  ·  " + rol + "  ·  " + usuario.getNombre());
-        nombre.setForeground(java.awt.Color.WHITE);
         nombre.setFont(Estilo.SUBTITULO);
         p.add(nombre, BorderLayout.WEST);
         JPanel botones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
@@ -154,6 +152,8 @@ public abstract class VentanaPrincipal extends JFrame {
         clave.addActionListener(e -> cambiarPassword());
         JButton cerrar = new JButton("Cerrar sesión");
         cerrar.addActionListener(e -> cerrarSesion());
+        p.setBackground(Estilo.PRIMARIO);
+        nombre.setForeground(java.awt.Color.WHITE);
         botones.add(clave);
         botones.add(cerrar);
         p.add(botones, BorderLayout.EAST);

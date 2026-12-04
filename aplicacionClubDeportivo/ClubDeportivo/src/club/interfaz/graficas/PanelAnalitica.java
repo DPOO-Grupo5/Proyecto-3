@@ -107,7 +107,7 @@ public class PanelAnalitica extends PanelSeccion {
         construido = true;
     }
 
-    private JComponent pestana(JComponent filtros, Grafica grafica) {
+    private JComponent pestana(JComponent filtros, JComponent grafica) {
         JPanel p = new JPanel(new BorderLayout(10, 0));
         p.setBackground(Estilo.FONDO);
         p.setBorder(Estilo.margen(8));

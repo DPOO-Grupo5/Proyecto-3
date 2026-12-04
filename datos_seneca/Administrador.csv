@@ -1,0 +1,2 @@
+id;Usuario.login;Usuario.nombre;Usuario.puntosFidelidad;Usuario.password;Usuario.descuento;Usuario.codigoGuardado;Usuario.transacciones;Administrador.sugerenciasAprobadas;Administrador.solicitudesAprobadas;Administrador.productosCatalogo
+6;admin;Administrador del club;0;pbkdf2$120000$beEO09eiJGwPMHDMHFmbiA\=\=$tsaCODuWyfi6l0AsdFFL+KrVrL7puSyB5YjwJiSCEvc\=;0.0;;[];[];[];[]

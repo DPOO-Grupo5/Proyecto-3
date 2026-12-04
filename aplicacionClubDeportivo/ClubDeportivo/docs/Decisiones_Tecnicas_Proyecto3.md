@@ -74,18 +74,21 @@ También hay **paneles compartidos** que usan dos roles: `PanelCompra` (socio y 
 
 ---
 
-## 4. ¿Por qué las gráficas están hechas "a mano" con Java2D y no con una librería?
+## 4. ¿Por qué las gráficas usan JFreeChart?
 
-**Decisión.** `club.interfaz.graficas` dibuja las gráficas con `Graphics2D`:
-- `Grafica` es la clase base abstracta. Se encarga del fondo, el título, el mensaje "sin datos" y los tooltips.
-- `GraficaPastel`, `GraficaBarras` (barras agrupadas), `GraficaLineas` (eje de fechas) y `MapaCalor` son las subclases.
+**Decisión.** El pastel, las barras y las líneas se construyen con **JFreeChart 1.5.5** dentro de `club.interfaz.graficas`:
+- `PanelGrafica` es la clase base. Es un `JPanel` que contiene un `ChartPanel` y se encarga del título, el subtítulo, el mensaje "sin datos" y de desactivar el zoom.
+- `GraficaPastel`, `GraficaBarras` (barras agrupadas) y `GraficaLineas` (eje de fechas) arman el conjunto de datos y el estilo.
+- `MapaCalor` sigue en Java2D con la clase `Grafica`, porque JFreeChart no trae este tipo de gráfica.
 
 **Por qué.**
-1. **Sin dependencias.** Una librería como XChart o JFreeChart obliga a cada integrante y al profesor a agregar jars al *build path* de Eclipse, y se puede romper el día de la sustentación. Con Java2D el proyecto se importa y corre.
-2. **Se puede explicar y modificar en vivo.** Cada gráfica tiene unas 100 a 150 líneas: calcular escalas y dibujar rectángulos, arcos o líneas. Si piden "agregue la etiqueta del porcentaje" o "cambie el color", se sabe exactamente dónde hacerlo.
-3. **JavaFX** se descartó porque no viene con el JDK desde Java 11 y mezclarlo con Swing complica todo.
+1. **El enunciado lo recomienda.** Dice que puede ser buena idea usar una librería externa y que es mejor una compatible con Swing que JavaFX.
+2. **Menos código.** Cada gráfica pasó de 70 a 115 líneas de dibujo a mano a unas 40 líneas que arman datos y estilo. Los ejes, la leyenda, las escalas y las ayudas emergentes los resuelve la librería.
+3. **Compatibilidad.** Las clases conservan `setTitulo` y `setDatos`, así que `PanelAnalitica` y `AnaliticaClub` no cambiaron.
 
-**Cómo funciona `paintComponent`** (ejemplo, barras): se busca el valor máximo, se calcula la escala `altoPixeles / max` y, para cada categoría y serie, se dibuja `fillRect(x, base - valor*escala, ancho, valor*escala)`. Al dibujar, cada barra o porción guarda su rectángulo o forma en una lista de "zonas", y `getToolTipText(MouseEvent)` busca qué zona contiene el mouse para mostrar el valor exacto.
+**Costo.** Hay que agregar `lib/jfreechart-1.5.5.jar` al *build path* (ya está en el `.classpath`). El jar viene de Maven Central y no depende de otras librerías.
+
+**Cómo funciona** (ejemplo, barras): se llena un `DefaultCategoryDataset` con un valor por categoría y serie, `ChartFactory.createBarChart` crea la gráfica, y se ajustan colores, tamaños y ayudas emergentes con el `BarRenderer`. El `ChartPanel` la dibuja y muestra el tooltip al pasar el mouse.
 
 ---
 

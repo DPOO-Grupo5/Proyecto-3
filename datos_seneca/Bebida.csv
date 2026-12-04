@@ -1,0 +1,4 @@
+id;Producto.nombre;Producto.precio;Producto.existencias;Bebida.esCaliente
+32;Agua demo;3000.0;@654;false
+33;Café demo;4000.0;@655;true
+679;Agua de coco;6000.0;[];false

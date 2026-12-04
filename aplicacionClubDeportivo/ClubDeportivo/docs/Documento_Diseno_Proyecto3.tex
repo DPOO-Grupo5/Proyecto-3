@@ -89,7 +89,7 @@ En el Proyecto 3 el modelo se reorganizó por subdominio (el compañero de equip
 \cl{club.interfaz.socio} & 7 & \textbf{Nuevo.} Ventana del socio y sus seis paneles propios.\\
 \cl{club.interfaz.empleado} & 7 & \textbf{Nuevo.} Ventana de entrenadores y fisioterapeutas y sus seis paneles.\\
 \cl{club.interfaz.administrador} & 8 & \textbf{Nuevo.} Ventana del administrador y sus siete paneles.\\
-\cl{club.interfaz.graficas} & 6 & \textbf{Nuevo.} Gráficas Java2D (\cl{Grafica} y sus cuatro subclases) y \cl{PanelAnalitica} con los filtros.\\
+\cl{club.interfaz.graficas} & 6 & \textbf{Nuevo.} Gráficas con JFreeChart (\cl{PanelGrafica} y sus tres subclases) y el mapa de calor en Java2D (\cl{Grafica} y \cl{MapaCalor}) y \cl{PanelAnalitica} con los filtros.\\
 \cl{club.modelo} & 2 & \cl{SistemaClub} (registro central) y \cl{Reloj} (reloj del sistema que las pruebas pueden fijar).\\
 \cl{club.modelo.analitica} & 1 (+3) & \textbf{Nuevo.} \cl{AnaliticaClub}: consultas de las visualizaciones, sin dependencias de Swing.\\
 \cl{club.modelo.usuarios} & 6 & Usuarios: socio, empleados (entrenador, fisioterapeuta) y administrador.\\
@@ -263,7 +263,7 @@ Las Figuras~\ref{fig:det-base} a \ref{fig:det-graf} muestran atributos y método
 
 %=====================================================================
 \section{Visualizaciones}
-Las gráficas se dibujan con \textbf{Java2D} sobre \cl{JComponent}. Se descartó JavaFX por los problemas de hilos que advierte la guía. Se prefirió Java2D a una librería externa porque las cuatro gráficas son sencillas de dibujar, no agrega dependencias que configurar en Eclipse y permite agregar ayudas emergentes y un mapa de calor a la medida. La clase abstracta \cl{Grafica} resuelve lo común (título, mensaje sin datos, ejes, leyenda, ayudas emergentes) y cada subclase solo implementa \cl{dibujar}.
+El pastel, las barras y las líneas se construyen con la librería \textbf{JFreeChart} 1.5.5, que dibuja dentro de un panel Swing. Se descartó JavaFX por los problemas de hilos que advierte la guía. La clase abstracta \cl{PanelGrafica} resuelve lo común (título, subtítulo, mensaje sin datos y desactivar el zoom) y cada subclase arma su conjunto de datos y el estilo de la gráfica; \cl{PanelAnalitica} no cambió porque las subclases conservan sus métodos \cl{setTitulo} y \cl{setDatos}. El mapa de calor no existe como tipo de gráfica en JFreeChart y se mantiene en Java2D con la clase \cl{Grafica}.
 
 \begin{longtable}{L{2.6cm}L{6cm}L{6.4cm}}
 \toprule\textbf{Gráfica} & \textbf{Datos (método de \cl{AnaliticaClub})} & \textbf{Filtros}\\\midrule\endhead

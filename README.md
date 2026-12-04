@@ -22,7 +22,9 @@ persistencia (`club.persistencia`) son las del Proyecto 2, reorganizadas en subp
 2. Clic derecho sobre `src/club/interfaz/AplicacionClub.java` → *Run As → Java Application*.
 3. Iniciar sesión; se abre la ventana del rol del usuario.
 
-No se necesitan librerías externas: las gráficas están hechas con Java2D (`club.interfaz.graficas`).
+La única librería externa es **JFreeChart 1.5.5** (`lib/jfreechart-1.5.5.jar`, ya incluida en el *build path* del
+`.classpath`): dibuja el pastel, las barras y las líneas dentro de paneles Swing. El mapa de calor se dibuja con Java2D
+(`club.interfaz.graficas`).
 
 | Rol | Usuario | Contraseña |
 |---|---|---|

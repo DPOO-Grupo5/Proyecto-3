@@ -1,0 +1,4 @@
+id;Producto.nombre;Producto.precio;Producto.existencias;ProductoTienda.categoria
+29;Balón demo;50000.0;@651;deporte
+30;Raqueta de tenis demo;180000.0;@652;raquetas
+31;Camiseta del club;65000.0;@653;ropa
